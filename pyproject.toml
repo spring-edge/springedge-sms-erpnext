@@ -1,0 +1,16 @@
+[project]
+name = "springedge_sms"
+authors = [
+    { name = "Spring Edge", email = "contact@springedge.com" }
+]
+description = "Send ERPNext SMS through SpringEdge and read SpringEdge's reply: real errors, delivery status, clean numbers."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # frappe is installed and managed by bench
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"

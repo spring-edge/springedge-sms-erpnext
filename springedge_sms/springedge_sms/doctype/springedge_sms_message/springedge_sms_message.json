@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "autoname": "format:SESMS-{#####}",
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "recipient",
+  "send_result",
+  "delivery_status",
+  "sent_on",
+  "column_break_1",
+  "message_id",
+  "group_id",
+  "sender_id",
+  "original_number",
+  "section_message",
+  "message",
+  "error",
+  "section_delivery",
+  "delivery_updated_on",
+  "delivery_checked_on",
+  "delivery_note",
+  "section_reply",
+  "http_status",
+  "gateway_reply"
+ ],
+ "fields": [
+  {
+   "fieldname": "recipient",
+   "label": "Number",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "send_result",
+   "label": "Send result",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Accepted\nRefused\nUnknown\nNot sent\nInvalid number\nDuplicate",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "delivery_status",
+   "label": "Delivery status",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sent_on",
+   "label": "Sent on",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "message_id",
+   "label": "SpringEdge MessageID",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "group_id",
+   "label": "Group ID",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender_id",
+   "label": "Sender ID",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "original_number",
+   "label": "Number as entered",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_message",
+   "label": "Message",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "message",
+   "label": "Message",
+   "fieldtype": "Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error",
+   "label": "Error",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_delivery",
+   "label": "Delivery",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "delivery_updated_on",
+   "label": "SpringEdge update time",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_checked_on",
+   "label": "Last checked",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_note",
+   "label": "Last check problem",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_reply",
+   "label": "SpringEdge reply",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "http_status",
+   "label": "HTTP status",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gateway_reply",
+   "label": "Reply",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SpringEdge SMS",
+ "name": "SpringEdge SMS Message",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 0,
+   "delete": 1,
+   "email": 0,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}
