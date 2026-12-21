@@ -7,7 +7,7 @@
 
 A Frappe app that makes ERPNext's built-in SMS work properly with [SpringEdge](https://www.springedge.com). It sits behind the **SMS Settings** form you already use and fixes what ERPNext core gets wrong: it reads SpringEdge's reply, so a refused SMS is no longer reported as *sent*, and it keeps a delivery status for every message.
 
-Works for **Send SMS** (document menu), **SMS Center**, **Notifications** (channel SMS) and **two-factor login codes**.
+Works for **Send SMS** (document menu), **SMS Center**, **Notifications** (channel SMS) and **two-factor login codes**. From 1.1.0 it also makes WhatsApp through SpringEdge work with the community frappe_whatsapp app (see [WhatsApp](#whatsapp-110)).
 
 ## Why you need it
 
@@ -85,6 +85,18 @@ In `site_config.json`:
 | `springedge_sms_read_timeout` | `30` | Read timeout in seconds |
 | `springedge_sms_hosts` | `[]` | Extra host names treated as SpringEdge (for testing against a stand-in) |
 
+## WhatsApp (1.1.0)
+
+With the free community app [frappe_whatsapp](https://github.com/shridarpatil/frappe_whatsapp) installed next to this one, ERPNext can send WhatsApp templates (for example the invoice PDF when a Sales Invoice is submitted), receive replies and show delivery and read status through your SpringEdge WhatsApp number. Setup: **[docs/WHATSAPP.md](docs/WHATSAPP.md)**.
+
+This app makes that work with SpringEdge:
+
+- Cleans the numbers frappe_whatsapp sends: `98765 43210`, `+91 98765 43210` and `098765 43210` all become `919876543210`; numbers from other countries keep their country code. Without it SpringEdge refuses them.
+- Percent-encodes PDF and media links (ERPNext PDF links contain spaces).
+- Uses the SpringEdge WhatsApp Python library, bundled as `springedge_sms/whatsapp_lib`.
+
+Without frappe_whatsapp nothing changes.
+
 ## How it works
 
 All of ERPNext's SMS paths end in `frappe.core.doctype.sms_settings.sms_settings`.
@@ -113,7 +125,7 @@ This removes the SpringEdge SMS Message doctype and its rows. SMS Settings, SMS 
 
 ```sh
 # Unit tests (no database needed)
-python -m unittest springedge_sms.tests.test_pure
+python -m unittest springedge_sms.tests.test_pure springedge_sms.tests.test_whatsapp_compat
 
 # Full suite inside a bench (unit + flow tests against a local stub; nothing is sent)
 bench --site your.site set-config allow_tests 1 --parse

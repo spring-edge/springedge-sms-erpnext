@@ -26,4 +26,4 @@ jobs:
       - name: Compile all modules
         run: python -m compileall -q springedge_sms
       - name: Run unit tests (no database, nothing is sent)
-        run: python -m unittest -v springedge_sms.tests.test_pure
+        run: python -m unittest -v springedge_sms.tests.test_pure springedge_sms.tests.test_whatsapp_compat

@@ -73,7 +73,7 @@ bench --site your.site install-app springedge_sms
 bench restart
 ```
 
-To install a fixed version, add `--branch v1.0.0` to `bench get-app`.
+To install a fixed version, add `--branch v1.1.0` to `bench get-app`.
 
 On **Frappe Cloud**: in your bench group, choose **Apps > Add App > From GitHub**, paste `https://github.com/spring-edge/springedge-sms-erpnext`, deploy, then install the app on your site.
 
