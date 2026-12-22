@@ -1,12 +1,12 @@
-# SpringEdge SMS for ERPNext
+# SpringEdge Messaging for ERPNext: SMS setup guide
 
-Send SMS from ERPNext through your SpringEdge account: one at a time from a document, to a list from SMS Center, or automatically with a Notification. You fill in one settings form that ERPNext already has. We also give you a small free app (recommended) that fixes the gaps in ERPNext's own SMS code.
+Send SMS from ERPNext through your SpringEdge account: one at a time from a document, to a list from SMS Center, or automatically with a Notification. You fill in one settings form that ERPNext already has. We also give you a small free app (recommended) that fixes the gaps in ERPNext's own SMS code. For WhatsApp, see [WHATSAPP.md](WHATSAPP.md).
 
 | | |
 |---|---|
 | Works with | ERPNext and Frappe version 15 and 16 (tested on ERPNext 15.129.2 with Frappe 15.131.0, and ERPNext 16.64.0 with Frappe 16.66.0). |
 | Setup time | About 10 minutes. |
-| App | https://github.com/spring-edge/springedge-sms-erpnext (free, MIT licence) |
+| App | https://github.com/spring-edge/springedge-erpnext (free, MIT licence) |
 | You need | A SpringEdge account with SMS credits, an approved sender ID (DLT header) and approved DLT templates. No account yet? Sign up at https://www.springedge.com/signup |
 
 ## Read this first
@@ -68,14 +68,14 @@ What it does:
 Install, on your ERPNext server (self-hosted bench), from your bench folder:
 
 ```
-bench get-app https://github.com/spring-edge/springedge-sms-erpnext
+bench get-app https://github.com/spring-edge/springedge-erpnext
 bench --site your.site install-app springedge_sms
 bench restart
 ```
 
 To install a fixed version, add `--branch v1.1.0` to `bench get-app`.
 
-On **Frappe Cloud**: in your bench group, choose **Apps > Add App > From GitHub**, paste `https://github.com/spring-edge/springedge-sms-erpnext`, deploy, then install the app on your site.
+On **Frappe Cloud**: in your bench group, choose **Apps > Add App > From GitHub**, paste `https://github.com/spring-edge/springedge-erpnext`, deploy, then install the app on your site.
 
 After installing, open **SpringEdge SMS Message** (search bar). It stays empty until the first SMS. Send a test as in step 9.
 

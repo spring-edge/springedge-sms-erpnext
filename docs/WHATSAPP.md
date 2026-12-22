@@ -15,7 +15,7 @@ It uses two free apps together:
 ## 1. Install
 ```
 bench get-app https://github.com/shridarpatil/frappe_whatsapp
-bench get-app https://github.com/spring-edge/springedge-sms-erpnext
+bench get-app https://github.com/spring-edge/springedge-erpnext
 bench --site your.site install-app frappe_whatsapp
 bench --site your.site install-app springedge_sms      # 1.1.0 or newer
 bench restart

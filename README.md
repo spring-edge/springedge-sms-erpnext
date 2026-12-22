@@ -1,11 +1,13 @@
-# SpringEdge SMS for ERPNext
+# SpringEdge Messaging for ERPNext
 
-[![Tests](https://github.com/spring-edge/springedge-sms-erpnext/actions/workflows/ci.yml/badge.svg)](https://github.com/spring-edge/springedge-sms-erpnext/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/spring-edge/springedge-sms-erpnext)](https://github.com/spring-edge/springedge-sms-erpnext/releases/latest)
+[![Tests](https://github.com/spring-edge/springedge-erpnext/actions/workflows/ci.yml/badge.svg)](https://github.com/spring-edge/springedge-erpnext/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/spring-edge/springedge-erpnext)](https://github.com/spring-edge/springedge-erpnext/releases/latest)
 [![Frappe v15 | v16](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF)](https://frappe.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](license.txt)
 
-A Frappe app that makes ERPNext's built-in SMS work properly with [SpringEdge](https://www.springedge.com). It sits behind the **SMS Settings** form you already use and fixes what ERPNext core gets wrong: it reads SpringEdge's reply, so a refused SMS is no longer reported as *sent*, and it keeps a delivery status for every message.
+**SMS and WhatsApp messaging for [ERPNext](https://erpnext.com) v15 and v16**, through your [SpringEdge](https://www.springedge.com) account.
+
+A Frappe app (`springedge_sms`) that makes ERPNext's built-in SMS work properly with SpringEdge. It sits behind the **SMS Settings** form you already use and fixes what ERPNext core gets wrong: it reads SpringEdge's reply, so a refused SMS is no longer reported as *sent*, and it keeps a delivery status for every message.
 
 Works for **Send SMS** (document menu), **SMS Center**, **Notifications** (channel SMS) and **two-factor login codes**. From 1.1.0 it also makes WhatsApp through SpringEdge work with the community frappe_whatsapp app (see [WhatsApp](#whatsapp-110)).
 
@@ -36,12 +38,12 @@ The app only acts when the SMS Gateway URL in SMS Settings is `web.springedge.co
 Self-hosted bench:
 
 ```sh
-bench get-app https://github.com/spring-edge/springedge-sms-erpnext
+bench get-app https://github.com/spring-edge/springedge-erpnext
 bench --site your.site install-app springedge_sms
 bench restart
 ```
 
-**Frappe Cloud:** in your bench group choose **Apps > Add App > From GitHub**, paste `https://github.com/spring-edge/springedge-sms-erpnext`, deploy, then install the app on your site.
+**Frappe Cloud:** in your bench group choose **Apps > Add App > From GitHub**, paste `https://github.com/spring-edge/springedge-erpnext`, deploy, then install the app on your site.
 
 ## Configuration
 
@@ -135,7 +137,7 @@ bench --site your.site run-tests --app springedge_sms
 ## Support
 
 - Email: [contact@springedge.com](mailto:contact@springedge.com)
-- Bugs and feature requests: [GitHub issues](https://github.com/spring-edge/springedge-sms-erpnext/issues)
+- Bugs and feature requests: [GitHub issues](https://github.com/spring-edge/springedge-erpnext/issues)
 - Security issues: see [SECURITY.md](SECURITY.md)
 
 ## License
